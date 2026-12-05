@@ -1,0 +1,140 @@
+.watch-page {
+  min-height: calc(100vh - 68px);
+  box-sizing: border-box;
+  padding: clamp(20px, 3vw, 40px);
+  background: #f9f9f9;
+  color: #0f0f0f;
+}
+
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  align-items: start;
+  gap: 28px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.watch-main {
+  min-width: 0;
+}
+
+.watch-player-frame {
+  width: 100%;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  background: #080808;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+}
+
+.watch-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.watch-title {
+  margin: 20px 0 14px;
+  font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+}
+
+.watch-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #606060;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.watch-channel__avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.watch-sidebar {
+  min-width: 0;
+}
+
+.watch-sidebar__title {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.watch-recommendations {
+  display: grid;
+  gap: 18px;
+}
+
+.watch-recommendations .video-card {
+  display: grid;
+  grid-template-columns: minmax(120px, 44%) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+}
+
+.watch-recommendations .video-card__thumbnail {
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+}
+
+.watch-recommendations .video-card__details {
+  gap: 0;
+  padding: 2px 0 0;
+}
+
+.watch-recommendations .video-card__avatar {
+  display: none;
+}
+
+.watch-recommendations .video-card__title {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.watch-recommendations .video-card__channel {
+  margin-top: 5px;
+  font-size: 0.8rem;
+}
+
+.watch-empty,
+.watch-state {
+  color: #606060;
+}
+
+.watch-state {
+  padding: 40px 24px;
+}
+
+@media (max-width: 1000px) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+
+  .watch-recommendations {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .watch-page {
+    padding: 16px;
+  }
+
+  .watch-player-frame {
+    border-radius: 10px;
+  }
+
+  .watch-recommendations {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -14,7 +14,7 @@ function App() {
       <Appbar />
       <BrowserRouter>
         <Routes>
-          <Route path="/watch" element={<VideoPage />} />
+          <Route path="/video/:id" element={<VideoPage />} />
           <Route path="/signup" element={<Signup />} />
           <Route path="/" element={<Landing />} />
           <Route path="/signin" element={<Signin />} />

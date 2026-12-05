@@ -1,21 +1,30 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 import "./Landing.css"
-import { Appbar } from "../components/Appbar"
+import { VideoCard } from "../components/VideoCard"
+import { Loading } from "../components/Loading"
 
 export function Landing() {
   const [videos, setVideos] = useState([])
+  const [loading, setLoading] = useState(false)
   useEffect(() => {
+    setLoading(true)
     axios.get("http://localhost:3000/api/videos").then((res) => {
       console.log(res.data)
       const data = res.data
       setVideos(data)
+      setLoading(false)
     })
   }, [])
 
+  if (loading) {
+    return <main className="watch-state"><Loading /></main>;
+  }
+
+
   return (
     <main className="landing-page">
-       <h1 className="landing-title">Recommended videos</h1>
+      <h1 className="landing-title">Recommended videos</h1>
       <div className="video-grid">
         {videos.map((video: any) => (
           <VideoCard
@@ -30,42 +39,4 @@ export function Landing() {
       </div>
     </main>
   )
-}
-
-
-interface IVideoCard {
-  href: string;
-  imageUrl: string;
-  title: string;
-  channelImage: string;
-  channelName: string;
-  href: string; 
-}
-
-function VideoCard({ imageUrl, title, channelImage, channelName, href }: IVideoCard) {
-  return (
-    <article
-      className="video-card"
-      onClick={() => {
-        window.location.href = href
-      }}
-    >
-      <img
-        className="video-card__thumbnail"
-        src={imageUrl}
-        alt={title}
-      />
-      <div className="video-card__details">
-        <img
-          className="video-card__avatar"
-          src={channelImage}
-          alt={`${channelName} profile`}
-        />
-        <div className="video-card__text">
-          <h2 className="video-card__title">{title}</h2>
-          <p className="video-card__channel">{channelName}</p>
-        </div>
-      </div>
-    </article>
-  );
 }
