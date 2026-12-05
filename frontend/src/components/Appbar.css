@@ -1,0 +1,137 @@
+.appbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 68px;
+  padding: 0 clamp(16px, 4vw, 48px);
+  border-bottom: 1px solid #e8e8e8;
+  background: rgba(255, 255, 255, 0.96);
+  color: #181818;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.appbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  font-size: 1.2rem;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+
+.appbar__logo {
+  display: grid;
+  width: 32px;
+  height: 23px;
+  place-items: center;
+  border-radius: 7px;
+  background: #e62117;
+}
+
+.appbar__logo span {
+  width: 0;
+  height: 0;
+  margin-left: 2px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #fff;
+}
+
+.appbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.appbar__upload,
+.appbar__profile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.appbar__upload {
+  background: #e62117;
+  color: #fff;
+}
+
+.appbar__upload:hover {
+  background: #c91d14;
+  transform: translateY(-1px);
+}
+
+.appbar__upload-icon {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.appbar__profile {
+  border-color: #e5e5e5;
+  background: #fff;
+  color: #222;
+}
+
+.appbar__profile:hover {
+  border-color: #cfcfcf;
+  background: #f7f7f7;
+}
+
+.appbar__avatar {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8eefc;
+  color: #3156a3;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.appbar__upload:focus-visible,
+.appbar__profile:focus-visible,
+.appbar__brand:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .appbar {
+    height: 60px;
+    padding-inline: 14px;
+  }
+
+  .appbar__brand {
+    font-size: 1.05rem;
+  }
+
+  .appbar__actions {
+    gap: 6px;
+  }
+
+  .appbar__upload,
+  .appbar__profile {
+    min-height: 36px;
+    padding-inline: 12px;
+  }
+}

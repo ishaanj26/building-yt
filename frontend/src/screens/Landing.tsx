@@ -1,6 +1,7 @@
 import axios from "axios"
 import { useEffect, useState } from "react"
 import "./Landing.css"
+import { Appbar } from "../components/Appbar"
 
 export function Landing() {
   const [videos, setVideos] = useState([])
@@ -14,7 +15,7 @@ export function Landing() {
 
   return (
     <main className="landing-page">
-      <h1 className="landing-title">Recommended videos</h1>
+       <h1 className="landing-title">Recommended videos</h1>
       <div className="video-grid">
         {videos.map((video: any) => (
           <VideoCard

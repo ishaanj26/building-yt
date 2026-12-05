@@ -47,7 +47,6 @@ const signinSchema = z.object({
 });
 
 const uploadSchema = z.object({
-  title: z.string().trim().min(1).optional(),
   videoUrl: z.string().url(),
   thumbnail: z.string().url(),
 });

@@ -1,0 +1,121 @@
+.upload-page {
+  display: grid;
+  min-height: calc(100vh - 68px);
+  place-items: center;
+  box-sizing: border-box;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(230, 33, 23, 0.08), transparent 35%),
+    #f7f8fa;
+  color: #181818;
+}
+
+.upload-card {
+  width: min(100%, 520px);
+  box-sizing: border-box;
+  padding: clamp(24px, 5vw, 40px);
+  border: 1px solid #e8e8e8;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(27, 35, 48, 0.09);
+}
+
+.upload-card__heading {
+  margin-bottom: 30px;
+}
+
+.upload-card__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 20px;
+  place-items: center;
+  border-radius: 14px;
+  background: #fff0ef;
+  color: #e62117;
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+.upload-card__heading h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  letter-spacing: -0.04em;
+}
+
+.upload-card__heading p {
+  margin: 10px 0 0;
+  color: #686868;
+  line-height: 1.5;
+}
+
+.upload-form {
+  display: grid;
+  gap: 20px;
+}
+
+.upload-field {
+  display: grid;
+  gap: 8px;
+  color: #333;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.upload-field input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #d9dce2;
+  border-radius: 11px;
+  background: #fff;
+  color: #181818;
+  font: inherit;
+  font-weight: 400;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.upload-field input::placeholder {
+  color: #9a9da4;
+}
+
+.upload-field input:focus {
+  border-color: #e62117;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(230, 33, 23, 0.12);
+}
+
+.upload-submit {
+  min-height: 48px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 11px;
+  background: #e62117;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.upload-submit:hover {
+  background: #c91d14;
+  transform: translateY(-1px);
+}
+
+.upload-submit:focus-visible {
+  outline: 3px solid #8ab4f8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .upload-page {
+    min-height: calc(100vh - 60px);
+    padding: 24px 16px;
+  }
+
+  .upload-card {
+    border-radius: 18px;
+  }
+}
