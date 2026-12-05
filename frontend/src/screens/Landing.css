@@ -1,0 +1,96 @@
+.landing-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32px clamp(20px, 4vw, 56px);
+  background: #f9f9f9;
+  color: #0f0f0f;
+}
+
+.landing-title {
+  margin: 0 0 24px;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 32px 20px;
+}
+
+.video-card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.video-card:hover {
+  transform: translateY(-3px);
+}
+
+.video-card__thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  background: #e5e7eb;
+  object-fit: cover;
+  transition: border-radius 160ms ease;
+}
+
+.video-card:hover .video-card__thumbnail {
+  border-radius: 10px;
+}
+
+.video-card__details {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 2px 0;
+}
+
+.video-card__avatar {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.video-card__text {
+  min-width: 0;
+}
+
+.video-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.video-card__channel {
+  overflow: hidden;
+  margin: 6px 0 0;
+  color: #606060;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .landing-page {
+    padding: 24px 16px;
+  }
+
+  .video-grid {
+    gap: 28px 16px;
+  }
+}

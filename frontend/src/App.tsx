@@ -1,6 +1,9 @@
-import { useState } from 'react'
-import './App.css'
+ import './App.css'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { VideoPage } from './screens/VideoPage'
+import { Signup } from './screens/Signup'
+import { Landing } from './screens/Landing'
+import { Signin } from './screens/Signin'
 
 function App() {
 
@@ -9,9 +12,9 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/watch" element={<VideoPage />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/signin" element={<SignIn />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/" element={<Landing />} />
+          <Route path="/signin" element={<Signin />} />
         </Routes>
       </BrowserRouter>
     </div>
