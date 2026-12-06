@@ -7,13 +7,13 @@ import { Signin } from './screens/Signin'
 import { Upload } from './screens/Upload'
 import { Channel } from './screens/Channel'
 import { Appbar } from './components/Appbar'
-// import { AuthProvider } from './context/AuthContext'
+import { UserProvider } from './context/UserContext'
 
 function App() {
 
   return (
     <BrowserRouter>
-      {/* <AuthProvider> */}
+      <UserProvider>
         <Appbar />
         <Routes>
           <Route path="/video/:id" element={<VideoPage />} />
@@ -23,7 +23,7 @@ function App() {
           <Route path="/upload" element={<Upload />} />
           <Route path="/channel/:userName" element={<Channel />} />
         </Routes>
-      {/* </AuthProvider> */}
+      </UserProvider>
     </BrowserRouter>
   )
 }

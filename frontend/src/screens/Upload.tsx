@@ -1,10 +1,8 @@
 import axios from "axios"
 import { useRef, useState, type FormEvent } from "react"
-// import { useAuth } from "../context/AuthContext"
 import "./Upload.css"
 
 export function Upload() {
-    // const { token } = useAuth()
     const [title, setTitle] = useState("")
     const [videoFile, setVideoFile] = useState<File | null>(null)
     const [thumbnail, setThumbnail] = useState("")
@@ -17,9 +15,7 @@ export function Upload() {
         event.preventDefault()
         setError("")
         setSuccess("")
-        //For now, we are using localStorage to get the token. In a real application, you would use a context or a more secure method to manage authentication tokens.
         const token = localStorage.getItem("token")
-
         if (!token) {
             setError("Sign in before uploading a video.")
             return

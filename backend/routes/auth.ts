@@ -46,8 +46,12 @@ router.post("/signup", async (req, res) => {
       user: {
         id: user.id,
         username: user.username,
+        gender: user.gender,
         channelName: user.channelName,
+        banner: user.banner,
         profilePicture: user.profilePicture,
+        subscriberCount: user.subscriberCount,
+        description: user.description,
       },
     });
   } catch (error) {
@@ -85,8 +89,12 @@ router.post("/signin", async (req, res) => {
       user: {
         id: user.id,
         username: user.username,
+        gender: user.gender,
         channelName: user.channelName,
+        banner: user.banner,
         profilePicture: user.profilePicture,
+        subscriberCount: user.subscriberCount,
+        description: user.description,
       },
     });
   } catch (error) {

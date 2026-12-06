@@ -1,12 +1,14 @@
 import axios from "axios";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useUserContext, type UserData } from "../context/UserContext";
 import "./Auth.css";
 
 type Gender = "Male" | "Female" | "Others";
 
 export function Signup() {
   const navigate = useNavigate();
+  const { setUserSession } = useUserContext();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [channelName, setChannelName] = useState("");
@@ -20,15 +22,17 @@ export function Signup() {
     setLoading(true);
 
     try {
-      const response = await axios.post("http://localhost:3000/api/signup", {
+      const response = await axios.post<{
+        token: string;
+        user: UserData;
+      }>("http://localhost:3000/api/signup", {
         username,
         password,
         channelName,
         gender,
       });
 
-      localStorage.setItem("token", response.data.token);
-      localStorage.setItem("userId", response.data.userId);
+      setUserSession(response.data.token, response.data.user);
       navigate("/");
     } catch (error) {
       console.error("Sign-up failed:", error);
