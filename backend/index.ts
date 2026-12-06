@@ -1,20 +1,45 @@
 import "dotenv/config";
+import { randomUUID } from "node:crypto";
+import { extname } from "node:path";
 import express, { type Request } from "express";
 import cors from "cors";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { z } from "zod/v4";
+import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { prisma } from "./db";
 
 const app = express();
 
-app.use(cors());
+app.use(cors(
+  
+));
 app.use(express.json());
 
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) {
   throw new Error("JWT_SECRET is missing from your .env file");
 }
+
+const AWS_REGION = process.env.AWS_REGION;
+const AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
+const AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID 
+const AWS_SECRET_ACCESS_KEY =  process.env.AWS_SECRET_ACCESS_KEY  
+
+
+const s3Client = new S3Client({
+  region: AWS_REGION,
+  requestChecksumCalculation: "WHEN_REQUIRED",
+  ...(AWS_ACCESS_KEY_ID && AWS_SECRET_ACCESS_KEY
+    ? {
+        credentials: {
+          accessKeyId: AWS_ACCESS_KEY_ID,
+          secretAccessKey: AWS_SECRET_ACCESS_KEY,
+        },
+      }
+    : {}),
+});
 
 function getUserId(req: Request): string | null {
   const auth = req.headers.authorization;
@@ -50,6 +75,11 @@ const uploadSchema = z.object({
   title: z.string().trim().min(1),
   videoUrl: z.string().url(),
   thumbnail: z.string().url(),
+});
+
+const presignedUrlSchema = z.object({
+  fileName: z.string().trim().min(1).max(255),
+  contentType: z.string().regex(/^video\/[a-zA-Z0-9.+-]+$/),
 });
 
 app.post("/api/signup", async (req, res) => {
@@ -177,6 +207,47 @@ app.post("/api/videos", async (req, res) => {
   } catch (error) {
     console.error("Creating video failed:", error);
     res.status(500).json({ error: "Unable to create video" });
+  }
+});
+
+app.post("/getPreSignedUrl", async (req, res) => {
+  console.log(req.headers)
+  const userId = getUserId(req);
+  if (!userId) {
+    res.status(401).json({ error: "Unauthorized" });
+    return;
+  }
+
+
+  const parsed = presignedUrlSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Enter the data in the correct format" });
+    return;
+  }
+
+
+  const key = `videos/${userId}/${randomUUID()}${extname(parsed.data.fileName).toLowerCase()}`;
+  const expiresIn = 3600; // 1 hour in seconds
+
+  try {
+    const uploadUrl = await getSignedUrl(
+      s3Client,
+      new PutObjectCommand({
+        Bucket: AWS_BUCKET_NAME,
+        Key: key,
+        ContentType: parsed.data.contentType,
+      }),
+      { expiresIn },
+    );
+
+    res.json({
+      uploadUrl,
+      key: `${process.env.R2_Url?.replace(/\/+$/, "")}/${key}`,
+      expiresIn,
+    });
+  } catch (error) {
+    console.error("Generating pre-signed URL failed:", error);
+    res.status(500).json({ error: "Unable to generate upload URL" });
   }
 });
 

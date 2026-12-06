@@ -80,6 +80,38 @@
   color: #9a9da4;
 }
 
+.upload-field input[type="file"] {
+  min-height: 60px;
+  padding: 8px;
+  border-style: dashed;
+  background: #fafafa;
+  color: #686868;
+  cursor: pointer;
+}
+
+.upload-field input[type="file"]:hover {
+  border-color: #e62117;
+  background: #fffafa;
+}
+
+.upload-field input[type="file"]::file-selector-button {
+  min-height: 40px;
+  margin-right: 12px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff0ef;
+  color: #c91d14;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.upload-field input[type="file"]::file-selector-button:hover {
+  background: #ffe1de;
+}
+
 .upload-field input:focus {
   border-color: #e62117;
   outline: none;
