@@ -40,7 +40,16 @@ router.post("/signup", async (req, res) => {
     });
 
     const token = createAuthToken(user.id);
-    res.status(201).json({ token, userId: user.id });
+    res.status(201).json({
+      token,
+      userId: user.id,
+      user: {
+        id: user.id,
+        username: user.username,
+        channelName: user.channelName,
+        profilePicture: user.profilePicture,
+      },
+    });
   } catch (error) {
     console.error("Signup failed:", error);
     res.status(500).json({ error: "Unable to create account" });
@@ -70,7 +79,16 @@ router.post("/signin", async (req, res) => {
     }
 
     const token = createAuthToken(user.id);
-    res.status(200).json({ token, userId: user.id });
+    res.status(200).json({
+      token,
+      userId: user.id,
+      user: {
+        id: user.id,
+        username: user.username,
+        channelName: user.channelName,
+        profilePicture: user.profilePicture,
+      },
+    });
   } catch (error) {
     console.error("Signin failed:", error);
     res.status(500).json({ error: "Unable to sign in" });
