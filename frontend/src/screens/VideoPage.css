@@ -52,6 +52,20 @@
   font-weight: 600;
 }
 
+.watch-channel__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.watch-channel__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .watch-channel__avatar {
   width: 42px;
   height: 42px;

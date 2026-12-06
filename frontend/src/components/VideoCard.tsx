@@ -1,19 +1,22 @@
 
+import { useNavigate } from "react-router-dom";
 
 interface IVideoCard {
-  href: string;
+  to: string;
   imageUrl: string;
   title: string;
   channelImage: string;
   channelName: string;
 }
 
-export function VideoCard({ imageUrl, title, channelImage, channelName, href }: IVideoCard) {
+export function VideoCard({ imageUrl, title, channelImage, channelName, to }: IVideoCard) {
+  const navigate = useNavigate();
+
   return (
     <article
       className="video-card"
       onClick={() => {
-        window.location.href = href
+        navigate(to);
       }}
     >
       <img

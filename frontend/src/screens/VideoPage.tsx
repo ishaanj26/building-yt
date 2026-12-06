@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { VideoCard } from "../components/VideoCard";
 import "./VideoPage.css";
 import { Loading } from "../components/Loading";
@@ -19,6 +19,7 @@ interface Video {
 
 export function VideoPage() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [video, setVideo] = useState<Video | null>(null);
   const [videos, setVideos] = useState<Video[]>([]);
   const [loading, setLoading] = useState(true);
@@ -119,7 +120,19 @@ export function VideoPage() {
                 alt=""
               />
             )}
-            <span>{video.user.channelName ?? "Unknown channel"}</span>
+            {video.user.channelName ? (
+              <button
+                className="watch-channel__link"
+                type="button"
+                onClick={() =>
+                  navigate(`/channel/${encodeURIComponent(video.user.channelName!)}`)
+                }
+              >
+                {video.user.channelName}
+              </button>
+            ) : (
+              <span>Unknown channel</span>
+            )}
           </div>
         </section>
 
@@ -131,7 +144,7 @@ export function VideoPage() {
               .map((recommendedVideo) => (
                 <VideoCard
                   key={recommendedVideo.id}
-                  href={`/video/${recommendedVideo.id}`}
+                  to={`/video/${recommendedVideo.id}`}
                   imageUrl={recommendedVideo.thumbnail}
                   title={recommendedVideo.title}
                   channelImage={

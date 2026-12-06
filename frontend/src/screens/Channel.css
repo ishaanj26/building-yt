@@ -1,0 +1,152 @@
+.channel-page {
+  min-height: calc(100vh - 68px);
+  box-sizing: border-box;
+  padding: 28px clamp(16px, 4vw, 56px) 48px;
+  background: #f9f9f9;
+  color: #0f0f0f;
+}
+
+.channel-profile,
+.channel-uploads {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.channel-banner {
+  height: clamp(140px, 22vw, 260px);
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #dce5f2, #f8d9d4);
+}
+
+.channel-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.channel-profile__details {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 8px 32px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.channel-profile__avatar {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  object-fit: cover;
+}
+
+.channel-profile__text {
+  min-width: 0;
+}
+
+.channel-profile__text h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  letter-spacing: -0.04em;
+}
+
+.channel-profile__username,
+.channel-profile__stats {
+  margin: 7px 0 0;
+  color: #606060;
+}
+
+.channel-profile__description {
+  max-width: 700px;
+  margin: 14px 0 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.channel-uploads {
+  padding-top: 28px;
+}
+
+.channel-uploads h2 {
+  margin: 0 0 20px;
+  font-size: 1.35rem;
+}
+
+.channel-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 28px 18px;
+}
+
+.channel-video-card {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.channel-video-card:hover {
+  transform: translateY(-3px);
+}
+
+.channel-video-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #e5e7eb;
+  object-fit: cover;
+}
+
+.channel-video-card h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 10px 0 5px;
+  font-size: 1rem;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.channel-video-card time,
+.channel-uploads__empty,
+.channel-state {
+  color: #606060;
+  font-size: 0.9rem;
+}
+
+.channel-state {
+  display: grid;
+  min-height: 50vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.channel-error {
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .channel-page {
+    padding: 18px 16px 36px;
+  }
+
+  .channel-banner {
+    border-radius: 12px;
+  }
+
+  .channel-profile__details {
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 2px 26px;
+  }
+
+  .channel-profile__avatar {
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
+  }
+}

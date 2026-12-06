@@ -1,8 +1,10 @@
 import axios from "axios";
 import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 export function Signin() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -20,7 +22,7 @@ export function Signin() {
       });
 
       localStorage.setItem("token", response.data.token);
-      window.location = "/"
+      navigate("/");
     } catch (error) {
       console.error("Sign-in failed:", error);
       setError("Sign-in failed. Check your username and password.");
@@ -79,7 +81,7 @@ export function Signin() {
         </form>
 
         <p className="auth-card__footer">
-          New here? <a href="/signup">Create an account</a>
+          New here? <Link to="/signup">Create an account</Link>
         </p>
       </section>
     </main>

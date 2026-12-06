@@ -1,10 +1,12 @@
 import axios from "axios";
 import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 type Gender = "Male" | "Female" | "Others";
 
 export function Signup() {
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [channelName, setChannelName] = useState("");
@@ -27,7 +29,7 @@ export function Signup() {
 
       localStorage.setItem("token", response.data.token);
       localStorage.setItem("userId", response.data.userId);
-      window.location.href = "/";
+      navigate("/");
     } catch (error) {
       console.error("Sign-up failed:", error);
       setError(
@@ -122,7 +124,7 @@ export function Signup() {
         </form>
 
         <p className="auth-card__footer">
-          Already have an account? <a href="/signin">Sign in</a>
+          Already have an account? <Link to="/signin">Sign in</Link>
         </p>
       </section>
     </main>

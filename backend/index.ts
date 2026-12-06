@@ -13,7 +13,7 @@ import { prisma } from "./db";
 const app = express();
 
 app.use(cors(
-  
+
 ));
 app.use(express.json());
 
@@ -24,8 +24,8 @@ if (!JWT_SECRET) {
 
 const AWS_REGION = process.env.AWS_REGION;
 const AWS_BUCKET_NAME = process.env.AWS_BUCKET_NAME;
-const AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID 
-const AWS_SECRET_ACCESS_KEY =  process.env.AWS_SECRET_ACCESS_KEY  
+const AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID
+const AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY
 
 
 const s3Client = new S3Client({
@@ -33,11 +33,11 @@ const s3Client = new S3Client({
   requestChecksumCalculation: "WHEN_REQUIRED",
   ...(AWS_ACCESS_KEY_ID && AWS_SECRET_ACCESS_KEY
     ? {
-        credentials: {
-          accessKeyId: AWS_ACCESS_KEY_ID,
-          secretAccessKey: AWS_SECRET_ACCESS_KEY,
-        },
-      }
+      credentials: {
+        accessKeyId: AWS_ACCESS_KEY_ID,
+        secretAccessKey: AWS_SECRET_ACCESS_KEY,
+      },
+    }
     : {}),
 });
 
@@ -250,6 +250,35 @@ app.post("/getPreSignedUrl", async (req, res) => {
     res.status(500).json({ error: "Unable to generate upload URL" });
   }
 });
+
+app.get("/api/channel/:userName", async (req, res) => {
+  console.log(req.params.userName)
+  const { userName } = req.params;
+  const channelDetails = await prisma.user.findFirst({
+    where: { channelName: userName },
+    select: {
+      id: true,
+      username: true,
+      gender: true,
+      channelName: true,
+      banner: true,
+      profilePicture: true,
+      subscriberCount: true,
+      description: true,
+    },
+  });
+  if (!channelDetails) {
+    res.status(404).json({ error: "Channel not found" });
+    return;
+  }
+  const uploads = await prisma.uploads.findMany({
+    where: { userId: channelDetails.id },
+    orderBy: { createdAt: "desc" },
+  });
+  res.json({ channelDetails, uploads });
+
+
+})
 
 const port = Number(process.env.PORT ?? 3000);
 app.listen(port, () => {

@@ -29,7 +29,7 @@ export function Landing() {
         {videos.map((video: any) => (
           <VideoCard
             key={video.id}
-            href={`/video/${video.id}`}
+            to={`/video/${video.id}`}
             imageUrl={video.thumbnail}
             title={video.title}
             channelImage={video.user.profilePicture ?? "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=256&q=80"}
